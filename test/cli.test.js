@@ -25,3 +25,21 @@ test('CI: distinguish infeasible frames from invalid input', () => {
   assert.equal(run('-','check').status, 2);
   assert.equal(run('-','unknown').status, 2);
 });
+
+test('portable studio embeds all local scripts, styles and images', t => {
+  const fs = require('node:fs');
+  const temp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'croprail-'));
+  const file = path.join(temp,'studio.html');
+  t.after(() => {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+    fs.rmdirSync(temp);
+  });
+  const r = spawnSync(process.execPath,[path.join(__dirname,'..','build.js'),file]);
+  assert.equal(r.status, 0);
+  const doc = fs.readFileSync(file,'utf8');
+  const html = doc.split('<script>')[0];
+  assert.doesNotMatch(html, /(?:src|href)="(?!data:|#|https:\/\/github.com\/)/);
+  assert.equal(html.match(/data:image\/svg\+xml;base64,/g).length,3);
+  assert.doesNotMatch(doc, /'alpine\.svg'/);
+  assert.doesNotThrow(() => new (require('node:vm').Script)(doc.split('<script>')[1].split('</script>')[0]));
+});

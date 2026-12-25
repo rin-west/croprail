@@ -9,7 +9,7 @@ const program = read('croprail.js') + '\n' + read('studio.js').replace("'alpine.
 const html = read('index.html')
   .replace('<link rel="stylesheet" href="studio.css">', () => '<style>' + read('studio.css') + '</style>')
   .replace(/<script defer .*?<\/script>/g, '')
-  .replace('href="mark.svg"', 'href="' + svg('mark.svg') + '"')
+  .replaceAll('"mark.svg"', '"' + svg('mark.svg') + '"')
   .replace('id="original" src="alpine.svg"', 'id="original" data-demo="' + artwork + '"')
   .replace('id="render" src="alpine.svg"', 'id="render"')
   .replace('</body>', () => '<script>\n' + program + '\n</script>\n</body>');
