@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mark your subject and overlay zones. Find the full range of usable frame ratios and export responsive crops as pure CSS. Local, free and open source.">
+<title>CropRail · Responsive crop studio</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="studio.css">
+<script defer src="croprail.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 21v-3c-4 1.5-4-1-6-2m12 5v-3c0-1 0-2-1-2.5 5-.4 7-3 7-6.5 0-1.6-.6-3-1.8-4 .4-1.1.4-2.4 0-3.5-1.5 0-3 .7-4.2 1.5a15 15 0 0 0-6 0C7.8 2.2 6.3 1.5 4.8 1.5A5 5 0 0 0 5 5C3.7 6 3 7.4 3 9c0 3.5 2 6.1 7 6.5-1 .5-1 1.5-1 2.5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <strong class="brand"><img src="mark.svg" width="33" height="33" alt="">CropRail</strong>
+    <nav>
+      <button id="guideBtn" data-t="guide">Guide</button>
+      <button id="lang">中文</button>
+      <a href="https://github.com/rin-west/croprail" target="_blank" rel="noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1 data-t="title">Responsive crop studio</h1>
+      <p data-t="subtitle">Keep your subject visible and clear of text at every possible ratio.</p>
+    </div>
+    <div class="actions">
+      <button id="resetBtn" class="bordered"><svg><use href="#reset"/></svg><span data-t="reset">Reset demo</span></button>
+      <button id="exportBtn" class="primary"><svg><use href="#code"/></svg><span data-t="export">Export CSS</span></button>
+    </div>
+  </section>
+  <div id="workbench">
+    <section class="panel">
+      <div class="head">
+        <h2><span class="step">01</span><span data-t="source">Subject</span></h2>
+        <button id="choose" class="bordered small"><svg><use href="#upload"/></svg><span data-t="image">Open image</span></button>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+      </div>
+      <div class="canvas" id="sourceStage">
+        <div id="source" class="surface">
+          <img id="original" src="alpine.svg" draggable="false" alt="Source">
+          <div id="subject" class="editbox" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="tip"><svg><use href="#move"/></svg><span data-t="draw">Drag to mark or resize the subject</span></span>
+        <span class="metric" id="size">1600 × 1000</span>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="head">
+        <h2><span class="step">02</span><span data-t="layout">Layout</span></h2>
+        <div class="switch">
+          <button id="center" aria-pressed="false" data-t="center">Center</button>
+          <button id="smart" aria-pressed="true">CropRail</button>
+        </div>
+      </div>
+      <div class="canvas" id="previewStage">
+        <div id="frame" class="surface">
+          <img id="render" src="alpine.svg" draggable="false" alt="Crop">
+          <div id="outline" aria-hidden="true"></div>
+          <div id="zones"></div>
+        </div>
+      </div>
+      <div class="foot">
+        <div class="actions">
+          <button id="add" class="small"><svg><use href="#plus"/></svg><span data-t="add">Add overlay</span></button>
+          <button id="remove" class="small"><svg><use href="#x"/></svg><span data-t="remove">Remove</span></button>
+        </div>
+        <label class="guides"><input type="checkbox" id="guides" checked><span data-t="guides">Guides</span></label>
+      </div>
+    </section>
+  </div>
+  <section class="panel control">
+    <div class="head">
+      <h2><span class="step">03</span><span data-t="range">Aspect ratio</span></h2>
+      <div class="actions">
+        <button class="bordered small" id="play"><span id="playIcon">▶</span><span id="playText" data-t="play">Sweep</span></button>
+        <label class="metric" id="readout"><input aria-label="Width divided by height" type="number" step="0.01" min="0.25" max="5" value="1" id="ratio"> : 1</label>
+      </div>
+    </div>
+    <div id="rail">
+      <div id="track"></div>
+      <input min="0" max="10000" type="range" id="scrub" aria-label="Frame aspect ratio">
+      <div id="ticks"></div>
+    </div>
+    <div id="analysis">
+      <div class="summary"><span id="status" role="status"></span><span class="metric" id="zoom"></span></div>
+      <div class="summary"><span id="ranges"></span><label><span data-t="limit">Zoom cap</span>
+        <select id="limit"><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
+      </label></div>
+    </div>
+    <p id="advice" hidden></p>
+  </section>
+  <footer><span data-t="privacy">Your image stays in this browser.</span><span>CropRail · v1.0.0</span></footer>
+</main>
+<dialog id="exportDialog">
+  <div class="head"><h2 data-t="exportTitle">Use this crop</h2><button data-close aria-label="Close"><svg><use href="#x"/></svg></button></div>
+  <div class="body">
+    <p data-t="help">Use both snippets. Replace photo.jpg and size the frame. Outside the green intervals, the image still covers the frame but may overlap or clip.</p>
+    <div id="tabs" class="switch">
+      <button data-view="css" aria-pressed="true">CSS</button>
+      <button data-view="html" aria-pressed="false">HTML</button>
+      <button data-view="json" aria-pressed="false">JSON</button>
+    </div>
+    <pre><code id="output" tabindex="0"></code></pre>
+    <div class="actions">
+      <button id="save" class="bordered" data-t="download">Download</button>
+      <button id="copyBtn" class="primary"><svg><use href="#copy"/></svg><span data-t="copy">Copy</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="guide">
+  <div class="head"><h2 data-t="guideHead">Using CropRail</h2><button data-close aria-label="Close"><svg><use href="#x"/></svg></button></div>
+  <div class="body">
+    <ol><li data-t="tip1"></li><li data-t="tip2"></li><li data-t="tip3"></li><li data-t="tip4"></li></ol>
+    <p data-t="keys"></p>
+    <button class="primary" data-close data-t="done">Got it</button>
+  </div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

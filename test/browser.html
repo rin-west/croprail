@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>CropRail CSS integration test</title>
+<h1>Running CSS checks…</h1>
+<pre></pre>
+<script src="../docs/croprail.js"></script>
+<script>
+'use strict';
+// Open this file in a browser. Compare actual CSS layout to numeric predictions.
+const recipes = [
+  {image:[1600,1000],subject:[.59,.17,.77,.555],overlays:[[.05,.48,.62,.86]]},
+  {image:[1,1],subject:[.4,.4,.6,.6],overlays:[[.45,.45,.55,.55]],maxZoom:1},
+  {image:[1,1],subject:[0,0,1,1]},
+  {image:[5,4],subject:[.35,.15,.55,.52],overlays:[[.2,.29,.53,.52],[.6,.55,.87,.95],[.1,.86,.56,.9]]},
+  {image:[3,4],subject:[.3,.2,.66,.41],overlays:[[.6,0,1,.5],[.05,.05,.18,.98]]},
+  {image:[16,9],subject:[.12,.08,.94,.87],overlays:[[0,.1,1,.8]]}
+];
+const errors = [];
+let total = 0;
+for (const recipe of recipes) {
+  const p = CropRail.plan(recipe);
+  const root = document.body.appendChild(document.createElement('div')).attachShadow({mode:'open'});
+  const style = document.createElement('style');
+  style.textContent = CropRail.css(p);
+  const frame = document.createElement('div');
+  frame.className = 'croprail';
+  const img = new Image();
+  frame.appendChild(img);
+  root.append(style,frame);
+  for (const w of [100,200,225,275,300,320,399,400,401,480,500,600,640,720,800,920,1080,1200,1600,1750]) {
+    const h = 400;
+    frame.style.cssText = 'width:'+w+'px;height:'+h+'px';
+    const q = CropRail.placement(p,w/h);
+    const f = frame.getBoundingClientRect(), r = img.getBoundingClientRect();
+    const expected = [q.left*w,q.top*h,q.width*w,q.height*h];
+    const actual = [r.left-f.left,r.top-f.top,r.width,r.height];
+    const diff = Math.max(...expected.map((n,i)=>Math.abs(n-actual[i])));
+    if (diff > .1) errors.push({recipe,w,expected,actual,diff});
+    total++;
+  }
+  frame.remove();
+}
+document.querySelector('h1').textContent = (errors.length ? 'FAIL' : 'PASS')+' · '+(total-errors.length)+' / '+total+' CSS placements';
+document.querySelector('pre').textContent = JSON.stringify(errors,null,2);
+</script>
+</html>
