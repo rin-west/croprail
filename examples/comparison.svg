@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1110" height="484" viewBox="0 0 1110 484">
+<title>One mountain scene shown full width, clipped by a center crop and fitted by CropRail</title>
+<defs><g id="scene">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#509fae"/><stop offset=".47" stop-color="#a5d5c8"/><stop offset=".86" stop-color="#ffe4ad"/><stop offset="1" stop-color="#fdb989"/>
+  </linearGradient>
+  <linearGradient id="water" x2=".12" y2="1">
+    <stop stop-color="#f4d798"/><stop offset=".14" stop-color="#9cd2bd"/><stop offset=".62" stop-color="#418f99"/><stop offset="1" stop-color="#105468"/>
+  </linearGradient>
+  <linearGradient id="red" x1=".2" y1=".1" x2=".64" y2=".8">
+    <stop stop-color="#ff9a4e"/><stop offset=".26" stop-color="#ff5b2d"/><stop offset=".7" stop-color="#d73822"/><stop offset="1" stop-color="#992323"/>
+  </linearGradient>
+  <linearGradient id="cream" x1="0" y1=".2" x2=".9" y2=".8">
+    <stop stop-color="#fff9cf"/><stop offset=".42" stop-color="#ffebbc"/><stop offset="1" stop-color="#e39969"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffefb0" stop-opacity=".75"/><stop offset="1" stop-color="#ffec9d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pines" x2="0" y2="1"><stop stop-color="#28615f"/><stop offset="1" stop-color="#103749"/></linearGradient>
+  <g id="pine" fill="currentColor">
+    <path d="M0 0l-6 27 3-1-10 23 6-2-13 25 9-4-16 29 13-4-18 31 17-5-22 39 32-7 2 36h6l2-36 32 7-21-38 15 6-18-34 13 5-16-30 11 5-14-25 6 2-10-24 3 2Z"/>
+  </g>
+  <g id="row">
+    <use xlink:href="#pine" transform="translate(0 30) scale(.83)"/><use xlink:href="#pine" x="47"/>
+    <use xlink:href="#pine" transform="translate(87 46) scale(.72)"/><use xlink:href="#pine" transform="translate(122 15) scale(.9)"/>
+    <use xlink:href="#pine" transform="translate(162 36) scale(.74)"/><use xlink:href="#pine" transform="translate(191 -11) scale(1.1)"/>
+  </g>
+  <path id="bird" d="M0 0Q13 -2 20 8Q29 -2 43 -3Q28 2 21 14Q14 4 0 0Z" fill="#204553"/>
+  <g id="cloud" fill="#fff2c8">
+    <path d="M0 61q18-8 58-8 5-16 31-15 16-34 54-19 32-52 81-14 28-3 43 25 46-3 57 21l70 9Z"/>
+    <path d="M84 74q100-11 210-2l-67 3Zm228-3 105 1 29 4-129-1Z"/>
+  </g>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v735H0z"/>
+<circle fill="url(#glow)" cx="547" cy="383" r="335"/>
+<circle fill="#fff4c3" cx="547" cy="383" r="114"/>
+<g opacity=".58">
+  <use xlink:href="#cloud" transform="translate(-96 216) scale(1.2 .85)"/>
+  <use xlink:href="#cloud" transform="translate(1126 270) scale(1.52 .91)"/>
+  <use xlink:href="#cloud" transform="translate(608 349) scale(.84 .55)"/>
+  <use xlink:href="#cloud" transform="translate(374 128) scale(.53 .36)"/>
+</g>
+<g fill="#fff1c8" opacity=".7">
+  <path d="m180 335 276-11 165 7-114 5Zm376-35 49-6 139 4ZM35 136l316-9-76 8Zm1048-18 299-8 153 9-203-2Zm-332 95 162 3-104 4Zm471 172 261-8-45 10Z"/>
+</g>
+<g>
+  <use xlink:href="#bird" transform="translate(714 229) scale(.9) rotate(-11)"/>
+  <use xlink:href="#bird" transform="translate(796 272) scale(.6) rotate(13)"/>
+  <use xlink:href="#bird" transform="translate(838 199) scale(.49) rotate(-15)"/>
+</g>
+<!-- High ridges -->
+<path fill="#dd9980" d="M0 500 201 402 390 448 470 410 544 477 644 407 698 440 781 391 878 457 991 427 1139 490 1305 385 1344 392 1473 281 1600 358V720H0Z"/>
+<path fill="#ad7c71" d="m644 407 44 72 56 13-47-52Zm137-16 33 69 132 73-82-88Zm692-110-85 132-83 28-106 128 401-26V358Z"/>
+<path fill="#fff0ce" d="m1353 384 120-103 90 54-56-10 16 26-53-35-22 49-21-2-51 42 14-34Zm-747 52 38-29 54 33-56-16-18 19 5-16Zm122-13 53-32 82 58-67-32 5 20-27-32-16 17-9-6Z"/>
+<path fill="#d5734c" d="M0 421 132 345 174 361 271 280 315 335 360 347 449 457 486 468 518 509 659 552 818 662 0 709Z"/>
+<path fill="#894f4b" d="M0 421 132 345 206 379 232 360 267 291 302 412 395 474 370 482 582 608 0 679Z"/>
+<path fill="#fff0c8" d="M112 357 132 345 174 361 271 280 315 335 360 347 415 414 335 368 354 402 305 368 291 343 267 310 242 373 233 347 174 385 177 370Z"/>
+<path fill="#f4a563" d="m270 314 67 99-32-21 56 60-63-46Zm78 66 101 77-37-7 70 61-94-52Z"/>
+<path fill="#767476" d="M418 597 557 563 626 512 687 538 752 494 818 506 861 468 997 532 1059 513 1192 545 1240 499 1399 439 1539 473 1600 439V703H371Z"/>
+<path fill="#bd8162" d="m861 468-23 52-101 65 90-30 48-58 84 17Zm537-29-133 88 48-58-122 83 111-88Z"/>
+<path fill="#536774" d="M0 368 88 380 170 449 219 444 283 477 369 488 527 576 689 611 825 678H0ZM955 660 1160 571 1298 540 1418 467 1600 404V683Z"/>
+<path fill="#345764" d="M0 438 119 457 329 550 482 582 672 667 755 686H0ZM994 685 1140 625 1267 597 1424 520 1600 466V690Z"/>
+<path fill="url(#water)" d="M0 681H1600V1000H0Z"/>
+<path fill="#356572" opacity=".47" d="M0 681h723l-115 17 81 2-133 17 52 9-194 32 61 7L0 917ZM1600 681H991l119 9-54 7 183 16-78 9 242 58-39 8 236 50Z"/>
+<path fill="#ffedae" d="M516 691h510l-197 6 70 6-249 3 137-6Zm187 22h139l-83 5Zm-29 13 148 3-239 5Zm41 18h122l-75 3Zm-205 11h122l-64 4Zm11 36 156-5 114 5Zm126 22 114-3-17 3Z"/>
+<path fill="#a0d6c3" d="m843 797 270-5-98 8ZM261 782l220-8 111 6Zm542 50 132-5 34 4Zm-137 48 188-6-44 6Zm212-141 264 1-134 4Zm-19 23 91-2 53 4Zm-291 86 141 3-265 5Z"/>
+<path fill="url(#pines)" d="M0 521 234 572 394 656 590 698 0 728ZM1600 510 1420 587 1230 651 1102 697 1600 719Z"/>
+<g color="#25515a">
+  <use xlink:href="#row" transform="translate(112 512) scale(.68)"/><use xlink:href="#row" transform="translate(221 554) scale(.52)"/>
+  <use xlink:href="#row" transform="translate(317 607) scale(.4)"/><use xlink:href="#row" transform="translate(395 642) scale(.25)"/>
+  <use xlink:href="#row" transform="translate(440 659) scale(.19)"/><use xlink:href="#row" transform="translate(480 670) scale(.12)"/>
+  <use xlink:href="#row" transform="translate(1206 645) scale(.26)"/><use xlink:href="#row" transform="translate(1265 612) scale(.41)"/>
+  <use xlink:href="#row" transform="translate(1337 575) scale(.52)"/><use xlink:href="#row" transform="translate(1440 485) scale(.95)"/>
+</g>
+<!-- Sail and reflection -->
+<g transform="translate(994 745)">
+  <path fill="#ffefc9" d="M0 0v-73L-29 0Zm6-58V0h17Z"/><path fill="#d35538" d="m6-58 17 58H14Z"/>
+  <path fill="#203645" d="M-39 4H30L19 13h-47Z"/><path fill="#f8d49a" d="M-64 16H65L-8 19Zm33 12 41-3 22 3Z"/>
+</g>
+<path fill="#163b48" d="M0 611 206 716 371 773 477 819 599 846 305 860 0 944ZM1600 604 1475 676 1402 748 1232 814 1115 849 1600 874Z"/>
+<g color="#163b48">
+  <use xlink:href="#row" transform="translate(-8 400) scale(1.78 2)"/>
+  <use xlink:href="#row" transform="translate(282 621) scale(.92 1.26)"/>
+  <use xlink:href="#row" transform="translate(442 760) scale(.44 .51)"/>
+  <use xlink:href="#row" transform="translate(1160 778) scale(.49 .4)"/>
+  <use xlink:href="#row" transform="translate(1252 641) scale(.95 1.14)"/>
+  <use xlink:href="#row" transform="translate(1420 486) scale(1.16 1.52)"/>
+</g>
+<path fill="#0c2a35" d="M0 725 259 822 392 888 557 936 698 1000H0ZM1600 674 1490 760 1286 883 1155 937 975 984 951 1000H1600Z"/>
+<g color="#0c2a35">
+  <use xlink:href="#row" transform="translate(-91 363) scale(1.56 2.92)"/>
+  <use xlink:href="#row" transform="translate(192 665) scale(1.03 1.65)"/>
+  <use xlink:href="#row" transform="translate(385 819) scale(.64 .71)"/>
+  <use xlink:href="#row" transform="translate(500 904) scale(.54)"/>
+  <use xlink:href="#row" transform="translate(1083 876) scale(.73 .6)"/>
+  <use xlink:href="#row" transform="translate(1220 718) scale(1.18 1.32)"/>
+  <use xlink:href="#row" transform="translate(1387 436) scale(1.47 2.61)"/>
+</g>
+<!-- The aerostat -->
+<g transform="translate(1088 188)">
+  <path fill="#4e2c29" d="M-21 309h42l-5 33h-32Z"/>
+  <path fill="#b76332" d="M-21 309H6l-2 28h-20Z"/>
+  <path fill="none" stroke="#412931" stroke-width="4" d="m-38 268 19 43h38l19-43m-52 7 6 37m22-37-6 37"/>
+  <path fill="url(#red)" d="M0 0C-76-3-131 51-127 128c3 62 53 109 95 155h64c42-46 92-93 95-155C131 51 76-3 0 0Z"/>
+  <path fill="url(#cream)" d="M0 0C-63 2-111 54-103 134c7 61 48 111 77 149h13c-24-58-41-101-43-157C-60 55-38 4 0 0Z"/>
+  <path fill="url(#cream)" d="M0 0C63 2 111 54 103 134c-7 61-48 111-77 149H13c24-58 41-101 43-157C60 55 38 4 0 0Z"/>
+  <g stroke="#862721" stroke-width="1.5" opacity=".45" fill="none">
+    <path d="M0 0c-71 12-80 83-80 128s29 97 60 155M0 0c71 12 80 83 80 128s-29 97-60 155M0 0v283"/>
+    <path d="M-124 151q124 48 248 0M-114 180q114 42 228 0"/>
+  </g>
+  <path fill="#762026" opacity=".25" d="M-122 155Q-1 273 127 114c2 77-55 122-95 169h-64q-78-79-90-128Z"/>
+  <path fill="#68232a" d="m-31 282 4 10h54l4-10Z"/>
+  <ellipse rx="23" ry="5" fill="#ac3829"/>
+</g>
+<path filter="url(#paper)" opacity=".115" d="M0 0h1600v1000H0z" style="mix-blend-mode:overlay"/>
+</g></defs>
+<rect width="1110" height="484" rx="22" fill="#102f2b"/>
+<g transform="translate(32,65)">
+  <text y="-23" font-family="Arial,sans-serif" font-weight="bold" font-size="21" fill="#fff">01   Original</text>
+  <clipPath id="crop0"><rect width="563.2" height="352" rx="10"/></clipPath>
+  <g clip-path="url(#crop0)">
+    <use xlink:href="#scene" transform="translate(0 0) scale(0.352)"/>
+    <rect x="332.288" y="59.84" width="101.376" height="135.52" fill="none" stroke="#ccfa9d" stroke-width="2.8"/>
+  </g>
+  <text y="392" fill="#ccfa9d" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Mark the subject</text>
+  <text x="563.2" y="392" text-anchor="end" fill="#b4ccc3" font-family="monospace" font-size="17">1600 × 1000</text>
+</g>
+<g transform="translate(642,65)">
+  <text y="-23" font-family="Arial,sans-serif" font-weight="bold" font-size="21" fill="#fff">02   Center crop</text>
+  <clipPath id="crop1"><rect width="198" height="352" rx="10"/></clipPath>
+  <g clip-path="url(#crop1)">
+    <use xlink:href="#scene" transform="translate(-182.6 0) scale(0.352)"/>
+    <rect x="149.688" y="59.84" width="101.376" height="135.52" fill="none" stroke="#ffab87" stroke-width="2.8"/>
+    <rect x="9.9" y="168.96" width="112.86" height="133.76" rx="1" fill="#082937" fill-opacity=".27" stroke="#fff" stroke-dasharray="5 3"/>
+<text x="17" y="209" font-size="8" letter-spacing="1.1" fill="#fff" font-family="Verdana,sans-serif">FIELD NOTES</text>
+<g font-family="Georgia,serif" font-size="25" font-weight="bold" font-style="italic" fill="#fff"><text x="17" y="239">Higher</text><text x="17" y="262">ground.</text></g>
+  </g>
+  <text y="392" fill="#ffab87" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Clipped</text>
+  <text x="198" y="392" text-anchor="end" fill="#b4ccc3" font-family="monospace" font-size="17">9:16</text>
+</g>
+<g transform="translate(879,65)">
+  <text y="-23" font-family="Arial,sans-serif" font-weight="bold" font-size="21" fill="#fff">03   CropRail</text>
+  <clipPath id="crop2"><rect width="198" height="352" rx="10"/></clipPath>
+  <g clip-path="url(#crop2)">
+    <use xlink:href="#scene" transform="translate(-348.5225 -59.3258) scale(0.4113)"/>
+    <rect x="39.7691" y="10.5996" width="118.4618" height="158.3604" fill="none" stroke="#ccfa9d" stroke-width="2.8"/>
+    <rect x="9.9" y="168.96" width="112.86" height="133.76" rx="1" fill="#082937" fill-opacity=".27" stroke="#fff" stroke-dasharray="5 3"/>
+<text x="17" y="209" font-size="8" letter-spacing="1.1" fill="#fff" font-family="Verdana,sans-serif">FIELD NOTES</text>
+<g font-family="Georgia,serif" font-size="25" font-weight="bold" font-style="italic" fill="#fff"><text x="17" y="239">Higher</text><text x="17" y="262">ground.</text></g>
+  </g>
+  <text y="392" fill="#ccfa9d" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Clear</text>
+  <text x="198" y="392" text-anchor="end" fill="#b4ccc3" font-family="monospace" font-size="17">9:16</text>
+</g>
+</svg>
